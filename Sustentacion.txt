@@ -1,0 +1,35 @@
+GUIA BREVE DE SUSTENTACION
+
+Problema: controlar los cupos de cada comida y tener un registro de atención.
+Solución: un programa en Java que registra estudiantes, crea reservas y controla
+que no se repitan ni superen el límite de cupos. Guarda los objetos en NeoDatis.
+
+¿Dónde se usa una estructura de datos?
+En Comedor, ArrayList permite reunir y recorrer estudiantes y reservas.
+Por ejemplo, se recorre la lista para saber cuántas reservas corresponden al almuerzo.
+
+¿Por qué NeoDatis?
+Es una base de datos orientada a objetos. Puedo guardar un Estudiante o una Reserva
+directamente, sin construir tablas ni escribir consultas SQL.
+
+¿Qué pasa si el estudiante intenta reservar dos veces?
+El método buscarReserva busca coincidencias por código, fecha y comida; si existe
+una reserva, no se guarda otra y se informa al usuario.
+
+¿Qué ocurre si se acaban los cupos?
+cuposDisponibles resta las reservas registradas a la capacidad del turno.
+Si el resultado es cero, reservar rechaza el registro.
+
+¿Cómo se diferencia una reserva de una comida entregada?
+La reserva tiene un atributo booleano atendido; al entregar la comida pasa de false
+a true. No se permite la doble atención ni cancelar una comida que ya fue entregada.
+
+¿Qué comprueban las pruebas?
+Que cada regla funciona y que los datos siguen disponibles al cerrar y abrir NeoDatis.
+
+¿Qué aporta Git?
+Permite guardar versiones del desarrollo y ver el historial de cambios.
+
+¿Qué mejorarías?
+Una interfaz gráfica, usuarios y roles, y una base adaptada al sistema real,
+siempre que se conozcan los requisitos institucionales.

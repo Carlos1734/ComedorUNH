@@ -1,0 +1,14 @@
+CONTROL DE VERSIONES
+El ZIP incluye un repositorio Git local con commits reales de preparación,
+pruebas y documentación. En GitHub se publican el código fuente, las pruebas,
+la documentación y este ZIP con la estructura completa de Eclipse.
+
+Repositorio: https://github.com/Carlos1734/ComedorUNH
+Para revisar cambios en GitHub, abrir el historial de commits.
+Para revisar el historial original incluido en el ZIP, ejecutar:
+    git log --oneline
+    git status
+
+En Eclipse: seleccionar el proyecto > Team > Show in History, si EGit está disponible.
+La publicación web tiene su propio historial de commits; el ZIP conserva el
+historial local original. El archivo comedor.odb y bin/ se excluyen del historial.

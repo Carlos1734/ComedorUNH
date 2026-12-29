@@ -1,0 +1,68 @@
+SISTEMA DE CONTROL DEL COMEDOR UNIVERSITARIO
+Prototipo académico - Ingeniería de Sistemas, II ciclo
+
+1. Propósito
+Controlar el registro de estudiantes, la disponibilidad de cupos, las reservas y la
+entrega de comidas. Evitar repetir una reserva para un mismo estudiante, fecha y
+tipo de comida. El sistema utiliza datos de ejemplo y una capacidad simulada de
+30 cupos por turno; no es el sistema oficial del comedor de la UNH.
+
+2. Abrir en Eclipse
+- Descomprimir ComedorUNH.zip.
+- En Eclipse: File > Import > General > Existing Projects into Workspace.
+- Seleccionar la carpeta ComedorUNH (contiene .project). Pulsar Finish.
+- El proyecto incluye bibliotecas JAR. No hace falta configurar un servidor.
+- Abrir src/comedor/Main.java, clic derecho > Run As > Java Application.
+- Trabajar desde la pestaña Console.
+- Si Eclipse pide un JDK, seleccionar uno compatible (Java 8 o superior).
+  El proyecto se ha compilado para Java 8 y probado con Java 21.
+
+3. Demostración (datos ficticios)
+- Opción 1: registrar A001, Estudiante de prueba.
+- Opción 3: ingresar A001, pulsar Enter para hoy y elegir 2 (almuerzo).
+- Opción 4: Enter para hoy, 2. Debe mostrar 29 de 30 cupos disponibles.
+- Repetir la opción 3 con el mismo estudiante, fecha y comida: debe rechazarlo.
+- Opción 6: registrar la entrega para A001, hoy, almuerzo.
+- Opción 5: consultar la reserva, debe indicar ATENDIDO.
+- Opción 0 para salir, volver a ejecutar el programa y usar la opción 5.
+  La reserva debe continuar guardada.
+
+4. Clases
+Estudiante: contiene el código y nombre.
+Reserva: contiene el código del estudiante, fecha, comida y estado de atención.
+Comedor: controla las reglas, almacena y recupera objetos.
+Main: muestra el menú y recibe datos del usuario.
+ComedorTest: realiza pruebas automáticas en una base temporal.
+
+5. Estructura de datos y bibliotecas
+ArrayList: lista dinámica de estudiantes y reservas. Permite recorrer los datos
+para buscar un código, comprobar duplicados y contar cupos; es sencilla de explicar
+y apropiada para un prototipo pequeño.
+Scanner: lee el teclado.
+LocalDate: valida fechas y permite trabajar con el día actual.
+NeoDatis ODB: guarda y recupera objetos Java en comedor.odb. El archivo se crea
+al ejecutar el programa por primera vez. No se incluye ninguna base real.
+ODBFactory.open abre la base, store guarda, getObjects recupera, delete elimina
+una reserva pendiente, commit confirma los cambios y close cierra la base.
+
+6. Pruebas
+En Eclipse, abrir test/comedor/ComedorTest.java, clic derecho > Run As > JUnit Test.
+Las pruebas usan una base temporal independiente y capacidad de dos cupos para
+verificar el límite sin llenar 30 registros. No modifican comedor.odb.
+Se comprobaron 14 casos: registro, código duplicado, datos vacíos, estudiante
+no registrado, descuento de cupos, reserva duplicada, límite de capacidad,
+atención, doble atención, cancelación, cancelación de atención ya realizada,
+persistencia, fecha pasada y comida inválida.
+
+7. Documentación
+Los métodos principales incluyen comentarios Javadoc. Abrir doc/index.html
+en el navegador para consultar la documentación HTML.
+
+8. Git
+El ZIP incluye el historial local del proyecto. Consultar Git.txt para ver
+cómo comprobar los commits y cómo asociar un repositorio en GitHub.
+
+9. Alcance
+No gestiona información institucional real, autenticación, pagos ni múltiples
+usuarios simultáneos. La capacidad de 30 es una regla de demostración y puede
+cambiarse al crear Comedor en Main. Los cupos se calculan por fecha y turno.
